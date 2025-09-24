@@ -1,28 +1,39 @@
 {
-  "name": "@adesso-se/name",
+  "name": "@adesso-se/zod-from-json-samples",
   "version": "1.0.0",
-  "description": "",
+  "description": "Generate a single, robust Zod schema from multiple JSON files, with support for optional fields, union types, and OpenAPI examples.",
   "main": "src/index.js",
-  "homepage": "https://github.com/adessoSE/name",
+  "homepage": "https://github.com/adessoSE/zod-from-json-samples",
   "scripts": {
     "test": "vitest",
     "tag": "git tag v$(node -p \"require('./package.json').version\") && git push origin v$(node -p \"require('./package.json').version\")"
   },
-  "keywords": [],
+  "keywords": [
+    "zod",
+    "schema",
+    "generator",
+    "inference",
+    "json",
+    "typescript",
+    "cli",
+    "codegen",
+    "openapi",
+    "validation"
+  ],
   "bin": {
     "samples2zod": "./src/index.js"
   },
   "files": [
     "src"
   ],
-  "author": "Name <info@adesso.de>",
+  "author": "Friedrich Lasnia <friedrich.lasnia@adesso.de>",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/adessoSE/name.git"
+    "url": "git+https://github.com/adessoSE/zod-from-json-samples.git"
   },
   "bugs": {
-    "url": "https://github.com/adessoSE/name/issues"
+    "url": "https://github.com/adessoSE/zod-from-json-samples/issues"
   },
   "dependencies": {
     "glob": "^11.0.3",

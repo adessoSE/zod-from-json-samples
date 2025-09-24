@@ -233,9 +233,9 @@ function main(pattern) {
     process.exit(1);
   }
 
-  const zodSchemaCode = `const { z } = require("zod");\n\nconst schema = ${generateZodSchema(
+  const zodSchemaCode = `export const MySchema = ${generateZodSchema(
     commonSchema
-  )};\n\nmodule.exports = schema;\n`;
+  )};\n`;
 
   const outputPath = path.join(process.cwd(), "schema.js");
   fs.writeFileSync(outputPath, zodSchemaCode, "utf-8");
