@@ -1,0 +1,65 @@
+name: Publish to NPM
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  # --------------------------------------------------
+  # Job 1: Perform a dry-run to see what would be published
+  # --------------------------------------------------
+  dry-run:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 'node' 
+          check-latest: true
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run a dry-run publish to validate the package
+        run: npm publish --dry-run
+    env: # REMOVE AFTER FIRST PUBLISH
+      NODE_AUTH_TOKEN: ${{ secrets.NPM_AUTH_TOKEN }} # REMOVE AFTER FIRST PUBLISH
+
+  # --------------------------------------------------
+  # Job 2: Publish the package after manual approval
+  # --------------------------------------------------
+  publish:
+    needs: dry-run
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      
+    environment:
+      name: npm-publish
+      url: https://www.npmjs.com/package/@adesso-se/vite-plugin-legacy-js-concat
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 'node' 
+          check-latest: true
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Publish package to NPM
+        run: npm publish  --provenance --access public
+    env: # REMOVE AFTER FIRST PUBLISH
+      NODE_AUTH_TOKEN: ${{ secrets.NPM_AUTH_TOKEN }} # REMOVE AFTER FIRST PUBLISH
