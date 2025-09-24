@@ -10,7 +10,7 @@
   },
   "keywords": [],
   "bin": {
-    "hello-adesso": "./src/index.js"
+    "samples2zod": "./src/index.js"
   },
   "files": [
     "src"
@@ -24,6 +24,8 @@
   "bugs": {
     "url": "https://github.com/adessoSE/name/issues"
   },
-  "peerDependencies": {},
-  "devDependencies": {}
+  "dependencies": {
+    "glob": "^11.0.3",
+    "zod": "^4.1.11"
+  }
 }
