@@ -3,17 +3,19 @@
 const fs = require("fs");
 const path = require("path");
 const glob = require("glob");
+const yargs = require("yargs/yargs");
+const { hideBin } = require("yargs/helpers");
 const { z } = require("zod");
 
 /**
  * Infers a standardized type descriptor from a raw JSON value,
  * including capturing the value as an initial example.
  */
-function inferType(value) {
+function inferType(value, forceOptional = false) {
   if (value === null) return { type: "null", examples: [] };
 
   if (Array.isArray(value)) {
-    const elementTypes = value.map(inferType);
+    const elementTypes = value.map((val) => inferType(val, forceOptional));
     const mergedElementType =
       elementTypes.length > 0
         ? elementTypes.reduce(mergeSchemas)
@@ -24,7 +26,10 @@ function inferType(value) {
   if (typeof value === "object" && value !== null) {
     const shape = {};
     for (const key in value) {
-      shape[key] = inferType(value[key]);
+      shape[key] = inferType(value[key], forceOptional);
+      if (forceOptional) {
+        shape[key].isOptional = true;
+      }
     }
     return { type: "object", shape };
   }
@@ -181,10 +186,35 @@ function generateZodSchema(type) {
   return schemaString;
 }
 
-function main(pattern) {
+async function main() {
+  const argv = yargs(hideBin(process.argv))
+    .usage("Usage: $0 <pattern> [options]")
+    .command(
+      "$0 <pattern>",
+      "Generate a Zod schema from JSON samples",
+      (yargs) => {
+        yargs.positional("pattern", {
+          describe: "Glob pattern for the JSON files",
+          type: "string",
+        });
+      }
+    )
+    .option("force-optional", {
+      alias: "f",
+      type: "boolean",
+      description: "Force all properties to be optional",
+      default: false,
+    })
+    .help().argv;
+
+  const { pattern, forceOptional } = argv;
+
   console.log("Starting schema generation...");
   console.log(`Looking for files matching pattern: ${pattern}`);
   console.log(`Current working directory: ${process.cwd()}`);
+  if (forceOptional) {
+    console.log("Forcing all properties to be optional.");
+  }
 
   const files = glob.sync(pattern, {
     absolute: true,
@@ -212,7 +242,7 @@ function main(pattern) {
       const content = fs.readFileSync(file, "utf-8");
       const json = JSON.parse(content);
 
-      const fileSchema = inferType(json);
+      const fileSchema = inferType(json, forceOptional);
 
       if (commonSchema === null) {
         commonSchema = fileSchema;
@@ -245,11 +275,4 @@ function main(pattern) {
   console.log(`  Zod schema written to: ${outputPath}`);
 }
 
-const pattern = process.argv[2];
-if (!pattern) {
-  console.error("Usage: node myscript.js <file-pattern>");
-  console.error('Example: node myscript.js "data/**/*.json"');
-  process.exit(1);
-}
-
-main(pattern);
+main();
