@@ -4,10 +4,12 @@ This utility generates a single, robust Zod schema from one or more JSON files. 
 
 ## Usage
 
-Run the script using `npx` and provide a glob pattern to select your JSON sample files. Remember to enclose the pattern in quotes.
+Install the script using and run it by providing a glob pattern to select your JSON sample files. Remember to enclose the pattern in quotes.
 
 ```bash
-npx @adesso-se/zod-from-json-samples "path/to/your/json_samples/**/*.json"
+npm install @adesso-se/zod-from-json-samples -g
+
+samples2zod "path/to/your/json_samples/**/*.json" -f
 ```
 
 The script will process all matching files and generate a `schema.js` file in your current working directory, containing the final Zod schema.
