@@ -43,7 +43,7 @@ jobs:
       
     environment:
       name: npm-publish
-      url: https://www.npmjs.com/package/@adesso-se/vite-plugin-legacy-js-concat
+      url: https://www.npmjs.com/package/@adesso-se/zod-from-json-samples
 
     steps:
       - name: Checkout repository
