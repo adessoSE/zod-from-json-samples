@@ -28,8 +28,6 @@ jobs:
 
       - name: Run a dry-run publish to validate the package
         run: npm publish --dry-run
-    env: # REMOVE AFTER FIRST PUBLISH
-      NODE_AUTH_TOKEN: ${{ secrets.NPM_AUTH_TOKEN }} # REMOVE AFTER FIRST PUBLISH
 
   # --------------------------------------------------
   # Job 2: Publish the package after manual approval
@@ -61,5 +59,3 @@ jobs:
 
       - name: Publish package to NPM
         run: npm publish  --provenance --access public
-    env: # REMOVE AFTER FIRST PUBLISH
-      NODE_AUTH_TOKEN: ${{ secrets.NPM_AUTH_TOKEN }} # REMOVE AFTER FIRST PUBLISH
