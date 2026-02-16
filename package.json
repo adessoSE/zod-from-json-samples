@@ -35,7 +35,7 @@
     "url": "https://github.com/adessoSE/zod-from-json-samples/issues"
   },
   "dependencies": {
-    "glob": "^11.0.3",
+    "glob": "^13.0.3",
     "yargs": "^18.0.0",
     "zod": "^4.1.12"
   }
